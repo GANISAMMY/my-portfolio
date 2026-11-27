@@ -89,13 +89,18 @@ nav a{
 
 
 /* HERO SECTION */
-.hero{
-  width:80%;
-  max-width:1200px;
-    padding:80px 8%;
+
+.hero {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 85vh;
+    padding: 60px 8%;
+    box-sizing: border-box;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 40px;
 }
 
 .hero-text {
@@ -103,8 +108,9 @@ nav a{
     line-height: 1.6;
     font-size: x-large;
     position: relative;
-    top: 50px;
+    top: 0;
 }
+
 
 
 /* ABOUT SECTION */
@@ -118,15 +124,23 @@ nav a{
     padding: 50px 8%;
 }
 
-/* IMAGE */
 
-.about-image img {
-    width: 300px;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 60%;
-    border: 5px solid orange;
+/* PROFILE IMAGE */
+
+.profile-image {
+    flex-shrink: 0;
 }
+
+.profile-image img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid orange;
+    display: block;
+
+  }
+
 
 /* TEXT */
 
@@ -328,14 +342,13 @@ nav a{
     border-radius: 50%;
     padding: 5px;
     position: relative;
-    left: 800px;
-    bottom: 250px;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
     flex-shrink: 0;
 }
+
 /* Rotating ring */
 
 .profile-image::before {
@@ -373,6 +386,83 @@ nav a{
 
     to {
         transform: rotate(360deg);
+
     }
 }
 
+/* HERO BUTTONS AND SOCIAL ICONS */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+#cvbutton {
+    width: 260px;
+    white-space: nowrap;
+    flex-shrink: 0;
+
+
+    position: relative;
+    top: -15px;
+}
+
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    position: relative;
+    left: 25px;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    border: 2px solid orange;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    flex-shrink: 0;
+
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: orange;
+    color: black;
+    transform: translateY(-5px);
+}
+
+
+@media (max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+    }
+
+    .profile-image img {
+        width: 250px;
+        height: 250px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
